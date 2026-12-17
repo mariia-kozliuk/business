@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariia Kozliuk · Project Manager for Game Development</title>
+<meta name="description" content="Mariia Kozliuk is an independent project manager based in Kyiv, Ukraine. She runs game projects remotely: specifications, team coordination, deadlines, testing and acceptance.">
+<meta name="author" content="Mariia Kozliuk">
+<meta name="theme-color" content="#06080d">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mariia Kozliuk · Project Manager for Game Development">
+<meta property="og:description" content="Independent project manager for game development. Specifications, coordination, deadlines, testing and acceptance. Kyiv, Ukraine. Remote.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080d'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='24' font-weight='700' fill='white' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mariia Kozliuk",
+  "jobTitle": "Project Manager",
+  "description": "Independent project manager providing project management services for game development.",
+  "email": "mailto:maryko27@gmail.com",
+  "telephone": "+380933495723",
+  "address": { "@type": "PostalAddress", "addressLocality": "Kyiv", "addressCountry": "UA" },
+  "knowsLanguage": ["en", "uk"]
+}
+</script>
+<style>
+  :root {
+    /* Layout idea: dark title block with the five-stage project plan beside the name, then calm light
+       sections built from soft tiles. Blue means in progress, mint means accepted. */
+    --night: #06080d;
+    --light: #f5f5f7;
+    --white: #fff;
+    --ink: #1d1d1f;
+    --gray: #6e6e73;
+    --gray-on-dark: #a1a1a6;
+    --on-dark: #f5f5f7;
+    --line: rgba(0, 0, 0, .1);
+    --line-dark: rgba(255, 255, 255, .13);
+    --accent: #2f6bff;
+    --accent-ink: #1d4fd8;
+    --accent-light: #6ea3ff;
+    --ok: #22c993;
+    --review: #f5b942;
+    --grad: linear-gradient(90deg, #6ea3ff 0%, #4fd3c4 55%, #22c993 100%);
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --wrap: 1160px;
+    --r: 24px;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--night); color: var(--ink);
+    font: 400 17px/1.5 var(--font); letter-spacing: -.011em;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  h1, h2, h3 { text-wrap: balance; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; letter-spacing: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+  .dark :focus-visible, .nav :focus-visible, .hero :focus-visible { outline-color: #fff; }
+  ::selection { background: var(--accent); color: #fff; }
+
+  .grad { color: #7fb4ff; }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  }
+
+  /* ---------- Navigation ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto; z-index: 50; height: 56px; color: var(--on-dark);
+    background: rgba(6, 8, 13, .76);
+    -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+  .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15.5px; letter-spacing: -.015em; text-decoration: none; white-space: nowrap; }
+  .brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: 0; }
+  .nav-links { display: flex; gap: clamp(18px, 2.6vw, 32px); font-size: 14px; }
+  .nav-links a { text-decoration: none; color: rgba(245, 245, 247, .76); transition: color .25s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    font-size: 14px; font-weight: 500; text-decoration: none; padding: 7px 16px; border-radius: 999px;
+    background: #fff; color: var(--night); transition: background .25s;
+  }
+  .nav-cta:hover { background: #dfe8ff; }
+
+  /* ---------- Buttons and links ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
+    border-radius: 999px; border: 0; background: var(--accent); color: #fff; font-size: 16.5px; font-weight: 500;
+    text-decoration: none; cursor: pointer; transition: background .25s, transform .4s var(--ease);
+  }
+  .btn:hover { background: #4a7dff; }
+  .btn:active { transform: scale(.97); }
+  .btn-quiet { background: rgba(255, 255, 255, .12); }
+  .btn-quiet:hover { background: rgba(255, 255, 255, .2); }
+  .more { font-size: 16.5px; font-weight: 500; color: var(--accent-light); text-decoration: none; }
+  .more::after { content: "\203A"; display: inline-block; margin-left: .3em; transition: transform .4s var(--ease); }
+  .more:hover::after { transform: translateX(4px); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden; background: var(--night); color: var(--on-dark);
+    padding: calc(56px + clamp(52px, 7vw, 100px)) 0 clamp(64px, 8vw, 108px);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+    background-image: linear-gradient(var(--line-dark) 1px, transparent 1px), linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(110% 90% at 75% 25%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(110% 90% at 75% 25%, #000 20%, transparent 75%);
+  }
+  .hero::after {
+    content: ""; position: absolute; z-index: -1; right: -8%; top: 4%; width: 58%; aspect-ratio: 1.15; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(47, 107, 255, .42), rgba(34, 201, 147, .14) 62%, transparent); filter: blur(30px);
+  }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(40px, 6vw, 84px); align-items: center; }
+  .hero-eyebrow { display: inline-block; font-size: clamp(16px, 1.4vw, 19px); font-weight: 600; letter-spacing: -.015em; }
+  .hero h1 { margin-top: 14px; font-size: clamp(54px, 7.6vw, 104px); font-weight: 700; line-height: .96; letter-spacing: -.05em; color: #fff; }
+  .hero-lead { margin-top: 24px; max-width: 30em; font-size: clamp(17.5px, 1.5vw, 20px); line-height: 1.5; color: #c4c8d2; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; }
+  .hero-contact { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line-dark); font-size: 15px; color: var(--gray-on-dark); }
+  .hero-contact a { color: var(--on-dark); text-decoration: none; }
+  .hero-contact a:hover { text-decoration: underline; }
+
+  .plan {
+    padding: clamp(20px, 2.4vw, 30px); border-radius: 26px;
+    background: linear-gradient(180deg, #1a1c23, #0d0f14); border: 1px solid var(--line-dark);
+    box-shadow: 0 50px 100px -40px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .08);
+  }
+  .plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+  .plan-head b { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+  .plan-head span { font-size: 13.5px; color: var(--gray-on-dark); white-space: nowrap; }
+  .plan-rows { display: grid; gap: 10px; }
+  .plan-row, .plan-axis { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 14px; }
+  .plan-label { font-size: 15px; font-weight: 500; letter-spacing: -.015em; }
+  .plan-track {
+    position: relative; height: 34px; border-radius: 9px;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), rgba(255, 255, 255, .08) calc(12.5% - 1px) 12.5%), rgba(255, 255, 255, .03);
+  }
+  .bar {
+    position: absolute; top: 9px; bottom: 9px; left: var(--x); width: var(--w); border-radius: 999px;
+    background: var(--c, var(--accent)); transform-origin: left center;
+    animation: grow 1s var(--ease) both; animation-delay: var(--d, 0s);
+  }
+  .plan-axis { align-items: start; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-dark); }
+  .plan-axis > span { font-size: 13px; color: var(--gray-on-dark); }
+  .plan-marks { position: relative; height: 48px; }
+  .mark {
+    position: absolute; top: 0; left: var(--x); transform: translateX(-50%);
+    display: grid; justify-items: center; gap: 8px; width: 5.6em; text-align: center;
+    font-size: 12px; line-height: 1.25; color: var(--on-dark);
+  }
+  .mark::before { content: ""; width: 9px; height: 9px; rotate: 45deg; background: var(--c, var(--accent)); }
+  .mark-end { left: auto; right: 0; transform: none; justify-items: end; text-align: right; }
+  .plan-note { margin-top: 16px; font-size: 14px; color: var(--gray-on-dark); }
+
+  @keyframes grow { from { transform: scaleX(0); opacity: .2; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+  .hero-copy > *, .plan { animation: rise .9s var(--ease) both; }
+  .hero-copy > :nth-child(2) { animation-delay: .06s; }
+  .hero-copy > :nth-child(3) { animation-delay: .12s; }
+  .hero-copy > :nth-child(4) { animation-delay: .18s; }
+  .hero-copy > :nth-child(5) { animation-delay: .24s; }
+  .plan { animation-delay: .2s; }
+
+  /* ---------- Sections ---------- */
+  .sec { padding: clamp(64px, 8vw, 116px) 0; }
+  .light { background: var(--light); }
+  .white { background: var(--white); }
+  .dark { background: var(--night); color: var(--on-dark); }
+  .sec-head { margin-bottom: clamp(32px, 4vw, 56px); }
+  .eyebrow { font-size: 16px; font-weight: 600; letter-spacing: -.012em; color: var(--accent-ink); margin-bottom: 10px; }
+  .dark .eyebrow { color: var(--accent-light); }
+  .h-sec { font-size: clamp(32px, 4.3vw, 56px); font-weight: 700; line-height: 1.06; letter-spacing: -.04em; max-width: 17em; }
+  .h-sec span { color: var(--gray); }
+  .dark .h-sec span { color: #86868b; }
+
+  .tile {
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    padding: clamp(24px, 2.6vw, 36px); border-radius: var(--r); background: var(--white);
+    transition: transform .6s var(--ease), box-shadow .6s var(--ease);
+  }
+  .tile-hover:hover { transform: translateY(-4px); box-shadow: 0 28px 56px -30px rgba(0, 0, 0, .28); }
+
+  /* ---------- Services ---------- */
+  .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 18px); }
+  .svc { background: var(--light); }
+  .tile h3 { font-size: clamp(22px, 2.2vw, 29px); font-weight: 700; line-height: 1.12; letter-spacing: -.035em; }
+  .tile p { margin-top: 10px; font-size: 16px; color: var(--gray); max-width: 34em; }
+  .tile .tile-label { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; color: var(--accent-ink); }
+  .tile-label .num { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--gray); }
+  .incl { display: grid; gap: 9px; margin-top: auto; padding-top: 24px; }
+  .incl li { position: relative; padding-left: 22px; font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: -.012em; }
+  .incl li::before { content: ""; position: absolute; left: 2px; top: .48em; width: 7px; height: 7px; rotate: 45deg; background: var(--accent); }
+  .tile-dark { background: var(--night); color: var(--on-dark); }
+  .tile-dark p { color: var(--gray-on-dark); }
+  .tile-dark .tile-label { color: var(--accent-light); }
+  .tile-dark .tile-label .num { color: var(--gray-on-dark); }
+  .tile-dark .incl li::before { background: var(--accent-light); }
+  .tile-dark::after {
+    content: ""; position: absolute; left: 10%; right: 10%; bottom: -60%; height: 90%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(47, 107, 255, .45), transparent); filter: blur(30px);
+  }
+  .tile-dark > * { position: relative; z-index: 1; }
+
+  /* ---------- Process ---------- */
+  .steps { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .steps::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--grad); opacity: .9; }
+  .step { position: relative; padding: 32px 24px 0 0; }
+  .step::before { content: ""; position: absolute; top: -5px; left: 0; width: 12px; height: 12px; rotate: 45deg; background: var(--accent-light); box-shadow: 0 0 0 6px var(--night); }
+  .step:last-child::before { background: var(--ok); }
+  .step-num { display: inline-block; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; }
+  .step h3 { margin-top: 8px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; line-height: 1.12; letter-spacing: -.035em; }
+  .step p { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--gray-on-dark); }
+
+  /* ---------- Background ---------- */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 96px); align-items: start; }
+  .about-copy { display: grid; gap: 18px; }
+  .about-copy p { font-size: clamp(18px, 1.6vw, 20.5px); font-weight: 500; line-height: 1.42; letter-spacing: -.02em; color: var(--gray); }
+  .about-copy p b { font-weight: 600; color: var(--ink); }
+  .sign { display: flex; align-items: center; gap: 16px; margin-top: 12px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .avatar { position: relative; flex: none; display: grid; place-items: center; overflow: hidden; width: 88px; height: 88px; border-radius: 50%; background: var(--night); color: #fff; font-size: 27px; font-weight: 700; letter-spacing: -.03em; }
+  .portrait { width: min(100%, 260px); aspect-ratio: 1; margin-bottom: 8px; border-radius: var(--r); overflow: hidden; background: var(--light); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .has-photo .avatar { display: none; }
+  .sign b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+  .sign-role { color: var(--gray); font-size: 15px; }
+  .cv { display: grid; gap: clamp(32px, 3.6vw, 48px); }
+  .cv h3 { font-size: 14px; font-weight: 600; color: var(--gray); padding-bottom: 10px; }
+  .entry { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 4px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .when { font-size: 14.5px; color: var(--gray); font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .entry b { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+  .entry p { margin-top: 3px; font-size: 15.5px; color: var(--gray); }
+
+  /* ---------- Tools ---------- */
+  .toolkit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 52px); }
+  .toolkit h3 { font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; color: var(--gray); margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { padding: 7px 14px; border-radius: 999px; background: var(--light); font-size: 14.5px; font-weight: 500; line-height: 1.25; }
+
+  /* ---------- Contact ---------- */
+  .contact { position: relative; overflow: hidden; text-align: center; }
+  .contact::before {
+    content: ""; position: absolute; left: 50%; bottom: -52%; width: min(1100px, 120%); aspect-ratio: 2; translate: -50% 0; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(47, 107, 255, .4), rgba(34, 201, 147, .13) 62%, transparent); filter: blur(40px);
+  }
+  .contact .wrap { position: relative; }
+  .h-big { margin-inline: auto; max-width: 11em; padding-bottom: .08em; font-size: clamp(38px, 6vw, 78px); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+  .mail { display: inline-block; margin-top: clamp(24px, 3vw, 38px); font-size: clamp(21px, 2.9vw, 36px); font-weight: 600; letter-spacing: -.03em; color: #fff; text-decoration: none; overflow-wrap: anywhere; border-bottom: 1px solid rgba(255, 255, 255, .35); transition: border-color .3s; }
+  .mail:hover { border-color: #fff; }
+  .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+  .contact-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 30px; font-size: 16px; color: var(--gray-on-dark); }
+  .contact-line a { color: var(--on-dark); text-decoration: none; }
+  .contact-line a:hover { text-decoration: underline; }
+  .contact-name { margin-top: 8px; font-size: 15px; color: #86868b; }
+  .contact-name b { color: var(--on-dark); font-weight: 600; }
+
+  footer { background: var(--light); color: var(--gray); font-size: 12.5px; line-height: 1.5; padding: 22px 0 28px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 40px; }
+  .foot p { color: var(--ink); }
+  .foot a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .foot a:hover { text-decoration: underline; }
+
+  /* ---------- Soft reveal on scroll (only when scripts run) ---------- */
+  .js [data-reveal] { transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+  .js [data-reveal]:not(.in) { opacity: 0; transform: translateY(24px); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-grid, .about-grid { grid-template-columns: minmax(0, 1fr); }
+    .plan { max-width: 560px; }
+    .toolkit { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps::before { left: 0; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: linear-gradient(180deg, #6ea3ff, #4fd3c4 55%, #22c993); }
+    .step { padding: 0 0 34px 30px; }
+    .step:last-child { padding-bottom: 0; }
+    .step::before { top: 3px; left: -5px; }
+  }
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .svc-grid { grid-template-columns: minmax(0, 1fr); }
+    .entry { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .plan-row, .plan-axis { grid-template-columns: 92px minmax(0, 1fr); gap: 10px; }
+    .plan-label { font-size: 13.5px; }
+    .hero-actions .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media print {
+    .js [data-reveal]:not(.in) { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">MK</span>Mariia Kozliuk</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#tools">Tools</a>
+    </div>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-eyebrow grad">Project manager · Game development</p>
+      <h1>Mariia<br>Kozliuk</h1>
+      <p class="hero-lead">I run game projects from the first brief to the accepted build. I write the specifications, coordinate the teams, keep the deadlines, and test every deliverable before sign-off.</p>
+      <div class="hero-actions">
+        <a class="btn" href="mailto:maryko27@gmail.com">Get in touch</a>
+        <a class="more" href="#process">See the process</a>
+      </div>
+      <p class="hero-contact">
+        <a href="mailto:maryko27@gmail.com">maryko27@gmail.com</a>
+        <a href="tel:+380933495723">+380 93 349 57 23</a>
+        <span>Kyiv, Ukraine</span>
+      </p>
+    </div>
+
+    <figure class="plan" aria-label="A project in five stages: brief, specification, production, testing, acceptance">
+      <div class="plan-head"><b>A project, start to finish</b><span>5 stages</span></div>
+      <div class="plan-rows" aria-hidden="true">
+        <div class="plan-row"><span class="plan-label">Brief</span><div class="plan-track"><i class="bar" style="--x:0%;--w:18%;--c:#9db8ff;--d:.4s"></i></div></div>
+        <div class="plan-row"><span class="plan-label">Specification</span><div class="plan-track"><i class="bar" style="--x:12%;--w:32%;--c:#6f96ff;--d:.52s"></i></div></div>
+        <div class="plan-row"><span class="plan-label">Production</span><div class="plan-track"><i class="bar" style="--x:38%;--w:40%;--d:.64s"></i></div></div>
+        <div class="plan-row"><span class="plan-label">Testing</span><div class="plan-track"><i class="bar" style="--x:60%;--w:30%;--c:var(--review);--d:.76s"></i></div></div>
+        <div class="plan-row"><span class="plan-label">Acceptance</span><div class="plan-track"><i class="bar" style="--x:86%;--w:14%;--c:var(--ok);--d:.88s"></i></div></div>
+      </div>
+      <div class="plan-axis" aria-hidden="true">
+        <span>Milestones</span>
+        <div class="plan-marks">
+          <span class="mark" style="--x:44%;--c:#6f96ff">Spec approved</span>
+          <span class="mark mark-end" style="--c:var(--ok)">Build accepted</span>
+        </div>
+      </div>
+      <figcaption class="plan-note">Every stage closes with a check against the specification.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+  <section class="sec white" id="services">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Services</p>
+        <h2 class="h-sec">What I do for a studio. <span>So every team can focus on its own work.</span></h2>
+      </div>
+
+      <div class="svc-grid">
+        <article class="tile tile-hover tile-dark" data-reveal>
+          <p class="tile-label"><span class="num">01</span>Project management</p>
+          <h3>A project run from kickoff to delivery.</h3>
+          <p>I plan the work and manage it through every stage, so the studio always knows what is being done, by whom and by when.</p>
+          <ul class="incl">
+            <li>Project plan with stages and milestones</li>
+            <li>Day-to-day task management in Jira</li>
+            <li>Regular status updates for the studio</li>
+          </ul>
+        </article>
+
+        <article class="tile tile-hover svc" style="--i:1" data-reveal>
+          <p class="tile-label"><span class="num">02</span>Terms of reference</p>
+          <h3>Specifications a team can work from.</h3>
+          <p>I turn the studio's goals into written terms of reference and task descriptions for developers, artists and other contractors.</p>
+          <ul class="incl">
+            <li>Terms of reference for each piece of work</li>
+            <li>Tasks broken down with acceptance criteria</li>
+            <li>Documentation kept up to date as things change</li>
+          </ul>
+        </article>
+
+        <article class="tile tile-hover svc" data-reveal>
+          <p class="tile-label"><span class="num">03</span>Team coordination</p>
+          <h3>One point of contact for every team.</h3>
+          <p>I coordinate the studio's own specialists, external teams and contractors, so their work fits together and nobody is left waiting.</p>
+          <ul class="incl">
+            <li>Regular calls and follow-ups</li>
+            <li>Dependencies between teams tracked</li>
+            <li>Questions answered and blockers escalated quickly</li>
+          </ul>
+        </article>
+
+        <article class="tile tile-hover svc" style="--i:1" data-reveal>
+          <p class="tile-label"><span class="num">04</span>Schedules and deadlines</p>
+          <h3>Deadlines set, tracked and kept.</h3>
+          <p>I agree realistic deadlines with each team, track progress against the plan and raise risks before they turn into delays.</p>
+          <ul class="incl">
+            <li>Timeline for every milestone</li>
+            <li>Progress checked against the plan</li>
+            <li>Early warning when something slips</li>
+          </ul>
+        </article>
+
+        <article class="tile tile-hover svc" data-reveal>
+          <p class="tile-label"><span class="num">05</span>Quality control</p>
+          <h3>Results checked against the specification.</h3>
+          <p>Every deliverable is compared with its terms of reference before it moves on. If something is missing, it goes back with clear comments.</p>
+          <ul class="incl">
+            <li>Review against the acceptance criteria</li>
+            <li>Clear feedback and revision lists</li>
+            <li>Revisions followed until they are closed</li>
+          </ul>
+        </article>
+
+        <article class="tile tile-hover svc" style="--i:1" data-reveal>
+          <p class="tile-label"><span class="num">06</span>Testing and acceptance</p>
+          <h3>Tested before sign-off.</h3>
+          <p>I verify and test what was delivered myself. With a background in QA, I give builds and features a proper check before they are accepted.</p>
+          <ul class="incl">
+            <li>Functional and regression checks</li>
+            <li>Bug reports with steps to reproduce</li>
+            <li>Acceptance once everything passes</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="process">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Process</p>
+        <h2 class="h-sec">How a project runs. <span>Five stages, each closed with a check.</span></h2>
+      </div>
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="step-num grad">Stage 01</span>
+          <h3>Brief</h3>
+          <p>Clarify the goals, scope and constraints with the studio.</p>
+        </li>
+        <li class="step" data-reveal style="--i:1">
+          <span class="step-num grad">Stage 02</span>
+          <h3>Specification</h3>
+          <p>Write terms of reference and task descriptions for each contractor.</p>
+        </li>
+        <li class="step" data-reveal style="--i:2">
+          <span class="step-num grad">Stage 03</span>
+          <h3>Production</h3>
+          <p>Coordinate the teams, set deadlines and track progress against the plan.</p>
+        </li>
+        <li class="step" data-reveal style="--i:3">
+          <span class="step-num grad">Stage 04</span>
+          <h3>Testing</h3>
+          <p>Verify and test what was delivered, and send back what needs changes.</p>
+        </li>
+        <li class="step" data-reveal style="--i:4">
+          <span class="step-num grad">Stage 05</span>
+          <h3>Acceptance</h3>
+          <p>Close the revisions and confirm the result meets the specification.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec white" id="about">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">About</p>
+        <h2 class="h-sec">QA engineer turned project manager.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy" data-reveal>
+          <!-- The portrait appears on its own once a square photo.jpg is placed next to this file. -->
+          <div class="portrait" hidden><img src="photo.jpg" alt="Mariia Kozliuk" onload="this.parentNode.hidden=false;this.parentNode.parentNode.classList.add('has-photo')" onerror="this.parentNode.remove()"></div>
+          <p><b>I started in quality assurance,</b> testing web and mobile applications, analysing requirements and writing test cases and manuals.</p>
+          <p><b>I studied software engineering and management</b> in Kyiv, with an exchange semester at University College Dublin.</p>
+          <p><b>Today I manage game projects</b> as an independent contractor. The testing habit stayed with me. I accept work only after checking it against the specification.</p>
+          <div class="sign">
+            <span class="avatar" aria-hidden="true">MK</span>
+            <div><b>Mariia Kozliuk</b><span class="sign-role">Project manager · Kyiv, Ukraine</span></div>
+          </div>
+        </div>
+
+        <div class="cv">
+          <div data-reveal>
+            <h3>Experience</h3>
+            <div class="entry">
+              <span class="when">2024 to now</span>
+              <div><b>Project manager, game development</b><p>Independent contractor for a game studio based in Amsterdam, the Netherlands. Specifications, contractor coordination, deadlines and acceptance for game projects.</p></div>
+            </div>
+            <div class="entry">
+              <span class="when">2020 to 2025</span>
+              <div><b>Creative813 LLC and LOT Tech Services</b></div>
+            </div>
+            <div class="entry">
+              <span class="when">From 2019</span>
+              <div><b>Manual QA engineer, Fordewind</b><p>Web and mobile testing on five projects: requirements analysis, test cases, regression testing, bug reports and user manuals.</p></div>
+            </div>
+          </div>
+
+          <div data-reveal>
+            <h3>Education</h3>
+            <div class="entry">
+              <span class="when">2019 to 2021</span>
+              <div><b>Master's degree, Investments and Innovations Management</b><p>Igor Sikorsky Kyiv Polytechnic Institute</p></div>
+            </div>
+            <div class="entry">
+              <span class="when">2014 to 2018</span>
+              <div><b>Bachelor's degree, Software Engineering</b><p>Igor Sikorsky Kyiv Polytechnic Institute</p></div>
+            </div>
+            <div class="entry">
+              <span class="when">2016 to 2019</span>
+              <div><b>Bachelor's degree, International Management</b><p>International University of Finance</p></div>
+            </div>
+            <div class="entry">
+              <span class="when">2017</span>
+              <div><b>Erasmus exchange semester</b><p>University College Dublin</p></div>
+            </div>
+          </div>
+
+          <div data-reveal>
+            <h3>Certificates and community</h3>
+            <div class="entry">
+              <span class="when">Certificate</span>
+              <div><b>First Certificate in English (FCE)</b></div>
+            </div>
+            <div class="entry">
+              <span class="when">Certificate</span>
+              <div><b>QA Start Certificate</b></div>
+            </div>
+            <div class="entry">
+              <span class="when">From 2017</span>
+              <div><b>Open Student Association</b><p>Organising meetings between students and influential people in Ukraine.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light" id="tools">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Tools</p>
+        <h2 class="h-sec">What I work with. <span>The tools a studio already uses.</span></h2>
+      </div>
+      <div class="tile toolkit" data-reveal>
+        <div>
+          <h3>Project tools</h3>
+          <ul class="chips"><li>Jira</li><li>GitHub</li><li>Google Drive</li><li>Discord</li><li>Zoom</li><li>Telegram</li></ul>
+        </div>
+        <div>
+          <h3>Testing</h3>
+          <ul class="chips"><li>TestRail</li><li>Postman</li><li>JMeter</li><li>Test plans</li><li>Test cases</li><li>Checklists</li><li>Bug reports</li></ul>
+        </div>
+        <div>
+          <h3>Methods and tech</h3>
+          <ul class="chips"><li>Agile</li><li>Scrum</li><li>SQL</li><li>Python basics</li><li>HTML and CSS</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Contact</p>
+      <h2 class="h-big grad" data-reveal>Tell me about your project.</h2>
+      <div data-reveal style="--i:1">
+        <a class="mail" href="mailto:maryko27@gmail.com">maryko27@gmail.com</a>
+        <div class="contact-actions">
+          <a class="btn" href="mailto:maryko27@gmail.com">Write an email</a>
+          <button class="btn btn-quiet" type="button" id="copy-email" data-copy="maryko27@gmail.com">Copy address</button>
+        </div>
+        <p class="contact-line">
+          <span>Phone <a href="tel:+380933495723">+380 93 349 57 23</a></span>
+          <span>Kyiv, Ukraine · Remote</span>
+          <!-- LinkedIn: paste the profile address into href and remove these comment marks.
+          <span><a href="https://www.linkedin.com/in/your-profile">LinkedIn</a></span>
+          -->
+        </p>
+        <p class="contact-name"><b>Mariia Kozliuk</b> · Project manager for game development</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 Mariia Kozliuk · Project manager for game development · Kyiv, Ukraine</p>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* Copy the email address */
+  var btn = document.getElementById('copy-email');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  /* Soft reveal on scroll. Without it the page is complete and static. */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  try {
+    root.classList.add('js');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        io.unobserve(el);
+        el.classList.add('in');
+        var i = parseFloat(getComputedStyle(el).getPropertyValue('--i')) || 0;
+        setTimeout(function () { el.removeAttribute('data-reveal'); el.classList.remove('in'); }, 1100 + i * 70);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    [].forEach.call(document.querySelectorAll('[data-reveal]'), function (el) { io.observe(el); });
+  } catch (e) {
+    root.classList.remove('js');
+  }
+})();
+</script>
+
+</body>
+</html>
